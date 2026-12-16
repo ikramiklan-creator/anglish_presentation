@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Create an Educational Video or Podcast — Animated Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hot-pink: #EA488E;
+    --soft-pink: #FADCEB;
+    --blush-pink: #F7B9D7;
+    --jet-black: #111111;
+    --taupe: #9E989B;
+    --card-border: #F4C7DC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+    background: radial-gradient(circle at top, #2B2429 0%, #141215 100%);
+    color: var(--jet-black);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    overflow-x: hidden;
+  }
+
+  /* Top subtle bar */
+  .topbar {
+    width: 100%;
+    max-width: 1180px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand-title { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; color: #F7EDF2; }
+  .pill-count {
+    background: var(--hot-pink); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  }
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  button.ctrl {
+    background: rgba(255,255,255,0.09); color: #fff; border: 1px solid rgba(255,255,255,0.16);
+    padding: 8px 15px; border-radius: 999px; cursor: pointer; font-family: inherit;
+    font-size: 13px; font-weight: 600; transition: all .22s ease; backdrop-filter: blur(8px);
+  }
+  button.ctrl:hover, button.ctrl.active {
+    background: var(--hot-pink); border-color: var(--hot-pink); transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(234,72,142,0.35);
+  }
+
+  /* Stage */
+  .stage-shell {
+    width: 100%;
+    max-width: 1180px;
+    aspect-ratio: 16 / 9;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 32px 75px rgba(0,0,0,0.55);
+    background: #FADCEB;
+  }
+
+  .slide-layer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    padding: 4.2% 5.6%;
+    display: flex;
+    flex-direction: column;
+    will-change: transform, opacity;
+  }
+  .bg-cover { background-image: url('assets/bg_cover.png'); }
+  .bg-content { background-image: url('assets/bg_content.png'); }
+
+  /* Page-to-page transition animations */
+  .slide-enter-next { animation: enterFromRight .62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .slide-exit-next  { animation: exitToLeft .52s cubic-bezier(0.4, 0, 0.2, 1) forwards; pointer-events: none; }
+  .slide-enter-prev { animation: enterFromLeft .62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .slide-exit-prev  { animation: exitToRight .52s cubic-bezier(0.4, 0, 0.2, 1) forwards; pointer-events: none; }
+
+  @keyframes enterFromRight {
+    0%   { opacity: 0; transform: translateX(7%) scale(0.97); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
+  }
+  @keyframes exitToLeft {
+    0%   { opacity: 1; transform: translateX(0) scale(1); }
+    100% { opacity: 0; transform: translateX(-7%) scale(0.97); }
+  }
+  @keyframes enterFromLeft {
+    0%   { opacity: 0; transform: translateX(-7%) scale(0.97); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
+  }
+  @keyframes exitToRight {
+    0%   { opacity: 1; transform: translateX(0) scale(1); }
+    100% { opacity: 0; transform: translateX(7%) scale(0.97); }
+  }
+
+  /* Pinterest Pin Signature Transition Burst Overlay (morphing pink dots + concentric ring wipe) */
+  .pin-wipe {
+    position: absolute; inset: 0; pointer-events: none; z-index: 20;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+  }
+  .pin-wipe.run { animation: wipeFade .65s ease-out forwards; }
+  @keyframes wipeFade {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  .wipe-ring {
+    width: 140px; height: 140px; border-radius: 50%;
+    border: 4px solid rgba(234,72,142,0.55);
+    animation: ringExpand .65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes ringExpand {
+    0%   { transform: scale(0.2); opacity: 0.9; }
+    100% { transform: scale(8.5); opacity: 0; }
+  }
+  .wipe-dot {
+    position: absolute; width: 18px; height: 18px; border-radius: 50%; background: var(--hot-pink);
+    animation: dotBurst .6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .wipe-dot.d1 { --tx: -190px; --ty: -110px; }
+  .wipe-dot.d2 { --tx: 210px;  --ty: -95px; background: var(--jet-black); }
+  .wipe-dot.d3 { --tx: -160px; --ty: 130px; background: var(--jet-black); }
+  .wipe-dot.d4 { --tx: 185px;  --ty: 115px; }
+  @keyframes dotBurst {
+    0%   { transform: translate(0,0) scale(0.4); opacity: 0.95; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(1.2); opacity: 0; }
+  }
+
+  /* Inside-slide staggered element animations */
+  .anim-pop {
+    opacity: 0;
+    animation: animPop .55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, .1s) forwards;
+  }
+  .anim-up {
+    opacity: 0;
+    animation: animUp .58s cubic-bezier(0.22, 1, 0.36, 1) var(--d, .15s) forwards;
+  }
+  .anim-right {
+    opacity: 0;
+    animation: animRight .65s cubic-bezier(0.22, 1, 0.36, 1) var(--d, .25s) forwards;
+  }
+  @keyframes animPop {
+    0%   { opacity: 0; transform: scale(0.75) translateY(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes animUp {
+    0%   { opacity: 0; transform: translateY(24px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes animRight {
+    0%   { opacity: 0; transform: translateX(30px) scale(0.94); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
+  }
+
+  /* Header */
+  .header-row {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 2.2%;
+  }
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  .brand-mini { height: 36px; width: auto; }
+  .kicker-pill {
+    background: #fff; border: 1.5px solid #F5C1DA; color: var(--hot-pink);
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 6px 15px; border-radius: 999px; box-shadow: 0 6px 14px rgba(234,72,142,0.10);
+  }
+  .num-pill {
+    background: var(--jet-black); color: #fff; font-size: 12px; font-weight: 700;
+    padding: 6px 15px; border-radius: 999px;
+  }
+
+  /* Cover & Closing */
+  .split-hero {
+    flex: 1; display: grid; grid-template-columns: 1.25fr 0.9fr; align-items: center; gap: 28px;
+  }
+  .cover-brand { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .cover-brand img { height: 68px; }
+  .cover-title {
+    font-size: clamp(32px, 4.3vw, 56px); font-weight: 800; color: var(--hot-pink);
+    line-height: 0.95; letter-spacing: -0.03em; margin-bottom: 18px; white-space: pre-line;
+  }
+  .cover-para {
+    font-size: clamp(14px, 1.35vw, 18.5px); color: #2A282B; line-height: 1.58; margin-bottom: 24px; max-width: 94%;
+  }
+  .tags-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .tag-pill {
+    background: #fff; border: 1.5px solid #F5C1DA; padding: 8px 17px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; color: var(--jet-black);
+    box-shadow: 0 8px 18px rgba(234,72,142,0.11);
+  }
+  .tag-pill.dark { background: var(--jet-black); border-color: var(--jet-black); color: #fff; }
+  .hero-mic-wrap { position: relative; display: flex; justify-content: center; align-items: center; }
+  .hero-mic-wrap img {
+    width: min(88%, 380px); height: auto; position: relative; z-index: 2;
+    filter: drop-shadow(0 18px 34px rgba(130,45,86,0.22));
+    animation: floatMic 4.2s ease-in-out infinite;
+  }
+  @keyframes floatMic { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(1.2deg); } }
+
+  /* Single-Paragraph Focus Layout */
+  .focus-grid {
+    flex: 1; display: grid; grid-template-columns: 1.32fr 0.78fr; align-items: center; gap: 36px;
+  }
+  .badge-pill {
+    display: inline-block; align-self: flex-start; padding: 6px 16px; border-radius: 999px;
+    color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 14px;
+    background: var(--hot-pink);
+  }
+  .badge-pill.black { background: var(--jet-black); }
+  .focus-title {
+    font-size: clamp(24px, 2.9vw, 40px); font-weight: 800; color: var(--jet-black);
+    line-height: 1.12; margin-bottom: 18px; letter-spacing: -0.02em;
+  }
+  .para-card {
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+    border: 1.5px solid var(--card-border); border-radius: 22px;
+    padding: 26px 28px; margin-bottom: 20px; position: relative;
+    box-shadow: 0 16px 36px rgba(150,85,120,0.12);
+  }
+  .para-card::before {
+    content: ""; position: absolute; left: 0; top: 22px; bottom: 22px; width: 6px;
+    border-radius: 0 6px 6px 0; background: var(--hot-pink);
+  }
+  .para-card p {
+    font-size: clamp(14.5px, 1.45vw, 19.5px); line-height: 1.65; color: #333036; font-weight: 500;
+  }
+
+  /* Dynamic Animated Visuals on Right Side of Focus Pages */
+  .visual-box {
+    display: flex; align-items: center; justify-content: center; position: relative; height: 100%;
+  }
+  .studio-disc {
+    width: min(92%, 310px); aspect-ratio: 1 / 1; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FCE5F0 58%, #F6BDD8 100%);
+    border: 6px solid #fff;
+    box-shadow: 0 22px 45px rgba(234,72,142,0.18), inset 0 0 25px rgba(234,72,142,0.12);
+    display: flex; align-items: center; justify-content: center; position: relative;
+  }
+  .pulse-ring {
+    position: absolute; inset: -18px; border-radius: 50%; border: 2px solid rgba(234,72,142,0.32);
+    animation: pulseOut 2.8s ease-out infinite;
+  }
+  .pulse-ring.r2 { animation-delay: 1.4s; }
+  @keyframes pulseOut {
+    0%   { transform: scale(0.92); opacity: 0.85; }
+    100% { transform: scale(1.24); opacity: 0; }
+  }
+
+  /* Waveform animation */
+  .wave-bars { display: flex; align-items: center; gap: 9px; height: 110px; }
+  .wave-bar {
+    width: 12px; border-radius: 999px; background: var(--hot-pink);
+    animation: eqWave 1.15s ease-in-out infinite alternate;
+  }
+  .wave-bar.blk { background: var(--jet-black); }
+  .wave-bar:nth-child(1) { height: 38px; animation-delay: 0.0s; }
+  .wave-bar:nth-child(2) { height: 78px; animation-delay: 0.15s; }
+  .wave-bar:nth-child(3) { height: 104px; animation-delay: 0.30s; }
+  .wave-bar:nth-child(4) { height: 64px; animation-delay: 0.45s; }
+  .wave-bar:nth-child(5) { height: 92px; animation-delay: 0.60s; }
+  .wave-bar:nth-child(6) { height: 48px; animation-delay: 0.75s; }
+  @keyframes eqWave {
+    0%   { transform: scaleY(0.45); }
+    100% { transform: scaleY(1.08); }
+  }
+
+  /* Orbiting 6-dot triangle + black bars */
+  .brand-float {
+    width: 68%; animation: gentleBob 3.6s ease-in-out infinite;
+  }
+  @keyframes gentleBob { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.03); } }
+
+  /* Studio mini mic disc */
+  .mini-mic { width: 78%; animation: floatMic 4s ease-in-out infinite; }
+
+  /* Card orbit preview */
+  .orbit-dots { position: absolute; inset: 0; animation: spinSlow 14s linear infinite; }
+  .orbit-dot {
+    position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--hot-pink);
+    box-shadow: 0 4px 12px rgba(234,72,142,0.4);
+  }
+  .orbit-dot.od1 { top: -8px; left: 50%; transform: translateX(-50%); }
+  .orbit-dot.od2 { bottom: -8px; left: 50%; transform: translateX(-50%); background: var(--jet-black); }
+  @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* Auto-play progress bar */
+  .progress-track {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(17,17,17,0.1); z-index: 30;
+  }
+  .progress-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, #EA488E, #111111);
+    transition: width .35s ease;
+  }
+
+  /* Bottom dots */
+  .dots-nav {
+    display: flex; gap: 5px; margin-top: 12px; flex-wrap: wrap; justify-content: center; max-width: 1180px;
+  }
+  .dot-btn {
+    width: 18px; height: 7px; border-radius: 999px; border: none; background: rgba(255,255,255,0.22);
+    cursor: pointer; transition: all .2s ease;
+  }
+  .dot-btn.active { background: var(--hot-pink); width: 34px; }
+
+  @page { size: 13.333in 7.5in; margin: 0; }
+  #printDeck { display: none; }
+  @media print {
+    body { background: #fff; padding: 0; display: block; }
+    .topbar, .dots-nav, .stage-shell { display: none !important; }
+    #printDeck { display: block !important; }
+    #printDeck .slide-layer {
+      position: relative; width: 13.333in; height: 7.5in;
+      page-break-after: always; break-after: page;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    #printDeck .anim-pop, #printDeck .anim-up, #printDeck .anim-right { opacity: 1 !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand-title">
+      <span class="pill-count" id="pageIndicator">01 / 12</span>
+      <span>Create an Educational Video or Podcast</span>
+    </div>
+    <div class="controls">
+      <button class="ctrl" onclick="go(-1)">← Prev</button>
+      <button class="ctrl" id="btnAuto" onclick="toggleAuto()">▶ Auto-Play</button>
+      <button class="ctrl" onclick="go(1)">Next →</button>
+      <button class="ctrl" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+      <button class="ctrl" onclick="window.print()">Save PDF</button>
+    </div>
+  </div>
+
+  <div class="stage-shell" id="stageShell">
+    <div id="slidesHost"></div>
+    <div class="pin-wipe" id="pinWipe">
+      <div class="wipe-ring"></div>
+      <div class="wipe-dot d1"></div>
+      <div class="wipe-dot d2"></div>
+      <div class="wipe-dot d3"></div>
+      <div class="wipe-dot d4"></div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="dots-nav" id="dotsNav"></div>
+  <div id="printDeck"></div>
+
+<script>
+const PAGES = [{"page":1,"layout":"cover","kicker":"educational media studio","badge":"12 SLIDES","title":"create an\neducational\nvideo or podcast","paragraph":"A practical guide to planning, recording, designing, and publishing high-impact educational videos and podcasts from scratch.","tags":["Complete Guide","Video \u0026 Podcast","Step-by-Step"]},{"page":2,"layout":"focus_wave","kicker":"01 / the why","badge":"LEARNING IMPACT","title":"Why Educational Media Works","paragraph":"Educational videos and podcasts let learners pause, replay tricky ideas, or study on the move. Pairing clear spoken storytelling with focused visuals boosts memory retention and builds a genuine human connection.","tags":["On-Demand","Higher Retention","Human Voice"]},{"page":3,"layout":"focus_dots","kicker":"02 / format choice","badge":"VIDEO VS. PODCAST","title":"Choosing Video, Podcast, or Both","paragraph":"Choose video for visual demos, diagrams, and tutorials (5–12 min), or a podcast for storytelling, interviews, and screen-free listening (15–30 min). Record clean audio alongside your camera to publish both as a hybrid video podcast.","tags":["Video: 5–12 min","Podcast: 15–30 min","Hybrid Reach"]},{"page":4,"layout":"focus_rings","kicker":"03 / step 1: strategy","badge":"AUDIENCE \u0026 GOAL","title":"Define One Learner \u0026 One Takeaway","paragraph":"Every strong episode targets one specific audience level and answers one concrete goal: \u0027By the end, the learner will be able to...\u0027 Break large subjects into a cohesive series instead of cramming everything into one lesson.","tags":["Target Persona","Single Goal","Series Scope"]},{"page":5,"layout":"focus_card","kicker":"04 / step 2: scripting","badge":"NARRATIVE ARC","title":"The 4-Part Hook-to-Recap Flow","paragraph":"Win attention in the first 30 seconds with a relatable problem, preview a quick roadmap, teach in bite-sized \u0027Concept → Example → Check\u0027 loops, and close with a 3-point recap plus one actionable next step.","tags":["0:00–0:30 Hook","Teaching Loops","Action Recap"]},{"page":6,"layout":"focus_wave","kicker":"05 / step 3: equipment","badge":"GEAR ON ANY BUDGET","title":"Prioritize Audio on Any Budget","paragraph":"Viewers forgive average video—never bad audio. Start with your smartphone, a budget lapel mic, and window daylight ($0–$30), then upgrade to a USB dynamic mic and soft LED light before ever buying pro studio gear.","tags":["Audio First","$0–$30 Starter","USB Dynamic Mic"]},{"page":7,"layout":"focus_rings","kicker":"06 / step 4: recording space","badge":"ROOM \u0026 FRAMING","title":"Acoustic Setup \u0026 Eye-Level Framing","paragraph":"Tame room echo using curtains, carpets, or bookshelves, and keep your mic one fist from your mouth. Place your camera at eye level facing a soft 45-degree light source with a clean, uncluttered background.","tags":["Zero Echo","10–15 cm Mic","Eye-Level Lens"]},{"page":8,"layout":"focus_dots","kicker":"07 / step 5: delivery \u0026 visuals","badge":"PRESENCE \u0026 CLARITY","title":"Warm Delivery \u0026 Low-Load Visuals","paragraph":"Speak from bullet prompts as if teaching one curious friend, using natural warmth and 1-second pauses after key points. On video, keep one idea per slide with bold keywords and refresh visuals every 20–30 seconds.","tags":["Bullet Prompts","1s Pauses","One Idea / Slide"]},{"page":9,"layout":"focus_wave","kicker":"08 / step 6: post-production","badge":"EDITING \u0026 MASTERING","title":"Clean Editing \u0026 Balanced Sound","paragraph":"Trim dead air and filler words to respect your learner\u0027s time, apply gentle noise reduction, and normalize loudness (-16 LUFS podcast / -14 LUFS video). Keep intro music subtle under your voice using Audacity, CapCut, or DaVinci Resolve.","tags":["Cut Dead Air","-16 / -14 LUFS","Free \u0026 Pro Tools"]},{"page":10,"layout":"focus_card","kicker":"09 / step 7: accessibility","badge":"INCLUSIVE DESIGN","title":"Captions, Transcripts \u0026 Chapters","paragraph":"Make every lesson inclusive with accurate closed captions, full searchable transcripts, high-contrast slide text, and clickable timestamp chapters—helping deaf learners, non-native speakers, and students reviewing for exams.","tags":["Captions (SRT)","Full Transcript","Chapters"]},{"page":11,"layout":"focus_dots","kicker":"10 / step 8: launch \u0026 growth","badge":"PUBLISH \u0026 ITERATE","title":"Packaging, Distribution \u0026 Analytics","paragraph":"Use clear benefit-driven titles, bold readable cover art, and RSS or YouTube distribution paired with short 45-second social clips. Track retention curves and learner feedback so every new episode gets 1% better.","tags":["RSS \u0026 YouTube","45s Clips","Retention Metrics"]},{"page":12,"layout":"closing","kicker":"11 / ready to launch","badge":"HIT RECORD","title":"ready to\nhit record?","paragraph":"Pick one clear topic, outline a hook-to-recap flow, prioritize crisp audio, keep visuals clean, and publish consistently. Your first episode doesn\u0027t need to be perfect—it just needs to be helpful and out in the world.","tags":["Plan","Record","Publish \u0026 Learn"]}];
+let idx = 0;
+let autoTimer = null;
+let isTransitioning = false;
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function visualMarkup(p) {
+  if (p.layout === 'focus_wave') {
+    return `
+      <div class="visual-box anim-right" style="--d:.26s">
+        <div class="studio-disc">
+          <div class="pulse-ring"></div>
+          <div class="pulse-ring r2"></div>
+          <div class="wave-bars">
+            <div class="wave-bar"></div><div class="wave-bar blk"></div>
+            <div class="wave-bar"></div><div class="wave-bar blk"></div>
+            <div class="wave-bar"></div><div class="wave-bar"></div>
+          </div>
+        </div>
+      </div>`;
+  }
+  if (p.layout === 'focus_dots') {
+    return `
+      <div class="visual-box anim-right" style="--d:.26s">
+        <div class="studio-disc">
+          <div class="pulse-ring"></div>
+          <div class="orbit-dots"><div class="orbit-dot od1"></div><div class="orbit-dot od2"></div></div>
+          <img class="brand-float" src="assets/brand_mark.png" alt="Geometric Mark" />
+        </div>
+      </div>`;
+  }
+  if (p.layout === 'focus_rings') {
+    return `
+      <div class="visual-box anim-right" style="--d:.26s">
+        <div class="studio-disc">
+          <div class="pulse-ring"></div>
+          <div class="pulse-ring r2"></div>
+          <img class="mini-mic" src="assets/hero_mic.png" alt="Studio Microphone" />
+        </div>
+      </div>`;
+  }
+  return `
+    <div class="visual-box anim-right" style="--d:.26s">
+      <div class="studio-disc">
+        <div class="orbit-dots"><div class="orbit-dot od1"></div><div class="orbit-dot od2"></div></div>
+        <img class="mini-mic" src="assets/hero_mic.png" alt="Studio Badge" />
+      </div>
+    </div>`;
+}
+
+function buildPageHtml(p) {
+  const numStr = String(p.page).padStart(2,'0') + ' / ' + String(PAGES.length).padStart(2,'0');
+  const isHero = p.layout === 'cover' || p.layout === 'closing';
+  const bgCls = isHero ? 'bg-cover' : 'bg-content';
+
+  if (isHero) {
+    return `
+      <div class="slide-layer ${bgCls}">
+        <div class="split-hero">
+          <div>
+            <div class="cover-brand anim-pop" style="--d:.08s">
+              <img src="assets/brand_mark.png" alt="Brand Mark" />
+              <span class="kicker-pill">${esc(p.kicker)}</span>
+            </div>
+            <div class="cover-title anim-up" style="--d:.18s">${esc(p.title)}</div>
+            <p class="cover-para anim-up" style="--d:.28s">${esc(p.paragraph)}</p>
+            <div class="tags-row">
+              ${p.tags.map((t, k) => `<span class="tag-pill ${k===1?'dark':''} anim-pop" style="--d:${0.38 + k*0.08}s">${esc(t)}</span>`).join('')}
+            </div>
+          </div>
+          <div class="hero-mic-wrap anim-right" style="--d:.22s">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring r2"></div>
+            <img src="assets/hero_mic.png" alt="Retro Studio Microphone" />
+          </div>
+        </div>
+      </div>`;
+  }
+
+  const badgeDark = p.page % 2 === 1 ? 'black' : '';
+  return `
+    <div class="slide-layer ${bgCls}">
+      <div class="header-row anim-up" style="--d:.04s">
+        <div class="header-left">
+          <img class="brand-mini" src="assets/brand_mark.png" alt="Mark" />
+          <span class="kicker-pill">${esc(p.kicker)}</span>
+        </div>
+        <span class="num-pill">${numStr}</span>
+      </div>
+      <div class="focus-grid">
+        <div>
+          <span class="badge-pill ${badgeDark} anim-pop" style="--d:.12s">${esc(p.badge)}</span>
+          <h1 class="focus-title anim-up" style="--d:.20s">${esc(p.title)}</h1>
+          <div class="para-card anim-up" style="--d:.30s">
+            <p>${esc(p.paragraph)}</p>
+          </div>
+          <div class="tags-row">
+            ${p.tags.map((t, k) => `<span class="tag-pill ${k===1?'dark':''} anim-pop" style="--d:${0.42 + k*0.08}s">${esc(t)}</span>`).join('')}
+          </div>
+        </div>
+        ${visualMarkup(p)}
+      </div>
+    </div>`;
+}
+
+function triggerWipe() {
+  const w = document.getElementById('pinWipe');
+  w.classList.remove('run');
+  void w.offsetWidth;
+  w.classList.add('run');
+}
+
+function showPage(newIdx, dir) {
+  if (isTransitioning || newIdx === idx) return;
+  const host = document.getElementById('slidesHost');
+  const prevEl = host.firstElementChild;
+
+  const temp = document.createElement('div');
+  temp.innerHTML = buildPageHtml(PAGES[newIdx]).trim();
+  const nextEl = temp.firstElementChild;
+
+  if (prevEl) {
+    isTransitioning = true;
+    nextEl.classList.add(dir >= 0 ? 'slide-enter-next' : 'slide-enter-prev');
+    prevEl.classList.add(dir >= 0 ? 'slide-exit-next' : 'slide-exit-prev');
+    host.appendChild(nextEl);
+    triggerWipe();
+    setTimeout(() => {
+      if (prevEl.parentNode === host) host.removeChild(prevEl);
+      nextEl.classList.remove('slide-enter-next', 'slide-enter-prev');
+      isTransitioning = false;
+    }, 580);
+  } else {
+    host.appendChild(nextEl);
+  }
+
+  idx = newIdx;
+  updateChrome();
+}
+
+function updateChrome() {
+  const numStr = String(idx + 1).padStart(2,'0') + ' / ' + String(PAGES.length).padStart(2,'0');
+  document.getElementById('pageIndicator').textContent = numStr;
+  document.getElementById('progressFill').style.width = (((idx + 1) / PAGES.length) * 100) + '%';
+  document.querySelectorAll('.dot-btn').forEach((b, bi) => b.classList.toggle('active', bi === idx));
+}
+
+function go(delta) {
+  const next = (idx + delta + PAGES.length) % PAGES.length;
+  showPage(next, delta);
+}
+
+function toggleAuto() {
+  const btn = document.getElementById('btnAuto');
+  if (autoTimer) {
+    clearInterval(autoTimer);
+    autoTimer = null;
+    btn.classList.remove('active');
+    btn.textContent = '▶ Auto-Play';
+  } else {
+    btn.classList.add('active');
+    btn.textContent = '⏸ Pause';
+    autoTimer = setInterval(() => go(1), 6500);
+  }
+}
+
+function toggleFullscreen() {
+  const el = document.getElementById('stageShell');
+  if (!document.fullscreenElement) el.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+});
+
+// Init
+const host = document.getElementById('slidesHost');
+host.innerHTML = buildPageHtml(PAGES[0]);
+
+const nav = document.getElementById('dotsNav');
+PAGES.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.className = 'dot-btn';
+  b.title = 'Page ' + p.page + ': ' + p.title.replace(/\n/g, ' ');
+  b.onclick = () => showPage(i, i >= idx ? 1 : -1);
+  nav.appendChild(b);
+});
+updateChrome();
+document.getElementById('printDeck').innerHTML = PAGES.map(buildPageHtml).join('');
+</script>
+</body>
+</html>

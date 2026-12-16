@@ -1,0 +1,110 @@
+[
+  {
+    "page": 1,
+    "layout": "cover",
+    "kicker": "educational media studio",
+    "badge": "12 SLIDES",
+    "title": "create an\neducational\nvideo or podcast",
+    "paragraph": "A practical guide to planning, recording, designing, and publishing high-impact educational videos and podcasts from scratch.",
+    "tags": ["Complete Guide", "Video & Podcast", "Step-by-Step"]
+  },
+  {
+    "page": 2,
+    "layout": "focus_wave",
+    "kicker": "01 / the why",
+    "badge": "LEARNING IMPACT",
+    "title": "Why Educational Media Works",
+    "paragraph": "Educational videos and podcasts let learners pause, replay tricky ideas, or study on the move. Pairing clear spoken storytelling with focused visuals boosts memory retention and builds a genuine human connection.",
+    "tags": ["On-Demand", "Higher Retention", "Human Voice"]
+  },
+  {
+    "page": 3,
+    "layout": "focus_dots",
+    "kicker": "02 / format choice",
+    "badge": "VIDEO VS. PODCAST",
+    "title": "Choosing Video, Podcast, or Both",
+    "paragraph": "Choose video for visual demos, diagrams, and tutorials (5–12 min), or a podcast for storytelling, interviews, and screen-free listening (15–30 min). Record clean audio alongside your camera to publish both as a hybrid video podcast.",
+    "tags": ["Video: 5–12 min", "Podcast: 15–30 min", "Hybrid Reach"]
+  },
+  {
+    "page": 4,
+    "layout": "focus_rings",
+    "kicker": "03 / step 1: strategy",
+    "badge": "AUDIENCE & GOAL",
+    "title": "Define One Learner & One Takeaway",
+    "paragraph": "Every strong episode targets one specific audience level and answers one concrete goal: 'By the end, the learner will be able to...' Break large subjects into a cohesive series instead of cramming everything into one lesson.",
+    "tags": ["Target Persona", "Single Goal", "Series Scope"]
+  },
+  {
+    "page": 5,
+    "layout": "focus_card",
+    "kicker": "04 / step 2: scripting",
+    "badge": "NARRATIVE ARC",
+    "title": "The 4-Part Hook-to-Recap Flow",
+    "paragraph": "Win attention in the first 30 seconds with a relatable problem, preview a quick roadmap, teach in bite-sized 'Concept → Example → Check' loops, and close with a 3-point recap plus one actionable next step.",
+    "tags": ["0:00–0:30 Hook", "Teaching Loops", "Action Recap"]
+  },
+  {
+    "page": 6,
+    "layout": "focus_wave",
+    "kicker": "05 / step 3: equipment",
+    "badge": "GEAR ON ANY BUDGET",
+    "title": "Prioritize Audio on Any Budget",
+    "paragraph": "Viewers forgive average video—never bad audio. Start with your smartphone, a budget lapel mic, and window daylight ($0–$30), then upgrade to a USB dynamic mic and soft LED light before ever buying pro studio gear.",
+    "tags": ["Audio First", "$0–$30 Starter", "USB Dynamic Mic"]
+  },
+  {
+    "page": 7,
+    "layout": "focus_rings",
+    "kicker": "06 / step 4: recording space",
+    "badge": "ROOM & FRAMING",
+    "title": "Acoustic Setup & Eye-Level Framing",
+    "paragraph": "Tame room echo using curtains, carpets, or bookshelves, and keep your mic one fist from your mouth. Place your camera at eye level facing a soft 45-degree light source with a clean, uncluttered background.",
+    "tags": ["Zero Echo", "10–15 cm Mic", "Eye-Level Lens"]
+  },
+  {
+    "page": 8,
+    "layout": "focus_dots",
+    "kicker": "07 / step 5: delivery & visuals",
+    "badge": "PRESENCE & CLARITY",
+    "title": "Warm Delivery & Low-Load Visuals",
+    "paragraph": "Speak from bullet prompts as if teaching one curious friend, using natural warmth and 1-second pauses after key points. On video, keep one idea per slide with bold keywords and refresh visuals every 20–30 seconds.",
+    "tags": ["Bullet Prompts", "1s Pauses", "One Idea / Slide"]
+  },
+  {
+    "page": 9,
+    "layout": "focus_wave",
+    "kicker": "08 / step 6: post-production",
+    "badge": "EDITING & MASTERING",
+    "title": "Clean Editing & Balanced Sound",
+    "paragraph": "Trim dead air and filler words to respect your learner's time, apply gentle noise reduction, and normalize loudness (-16 LUFS podcast / -14 LUFS video). Keep intro music subtle under your voice using Audacity, CapCut, or DaVinci Resolve.",
+    "tags": ["Cut Dead Air", "-16 / -14 LUFS", "Free & Pro Tools"]
+  },
+  {
+    "page": 10,
+    "layout": "focus_card",
+    "kicker": "09 / step 7: accessibility",
+    "badge": "INCLUSIVE DESIGN",
+    "title": "Captions, Transcripts & Chapters",
+    "paragraph": "Make every lesson inclusive with accurate closed captions, full searchable transcripts, high-contrast slide text, and clickable timestamp chapters—helping deaf learners, non-native speakers, and students reviewing for exams.",
+    "tags": ["Captions (SRT)", "Full Transcript", "Chapters"]
+  },
+  {
+    "page": 11,
+    "layout": "focus_dots",
+    "kicker": "10 / step 8: launch & growth",
+    "badge": "PUBLISH & ITERATE",
+    "title": "Packaging, Distribution & Analytics",
+    "paragraph": "Use clear benefit-driven titles, bold readable cover art, and RSS or YouTube distribution paired with short 45-second social clips. Track retention curves and learner feedback so every new episode gets 1% better.",
+    "tags": ["RSS & YouTube", "45s Clips", "Retention Metrics"]
+  },
+  {
+    "page": 12,
+    "layout": "closing",
+    "kicker": "11 / ready to launch",
+    "badge": "HIT RECORD",
+    "title": "ready to\nhit record?",
+    "paragraph": "Pick one clear topic, outline a hook-to-recap flow, prioritize crisp audio, keep visuals clean, and publish consistently. Your first episode doesn't need to be perfect—it just needs to be helpful and out in the world.",
+    "tags": ["Plan", "Record", "Publish & Learn"]
+  }
+]

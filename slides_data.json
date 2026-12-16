@@ -1,0 +1,365 @@
+{
+  "title": "Create an Educational Video or Podcast",
+  "subtitle": "A Complete Step-by-Step Guide to Planning, Producing & Publishing Engaging Learning Media",
+  "brandTag": "audio & visual learning",
+  "theme": {
+    "hotPink": "#EA488E",
+    "softPink": "#FADCEB",
+    "blushPink": "#F7B9D7",
+    "jetBlack": "#111111",
+    "charcoal": "#333338",
+    "taupeGray": "#9E989B",
+    "offWhite": "#FAF7F9",
+    "pureWhite": "#FFFFFF"
+  },
+  "slides": [
+    {
+      "number": 1,
+      "layout": "cover",
+      "kicker": "educational media studio",
+      "title": "create an\neducational\nvideo or podcast",
+      "subtitle": "From initial idea to final publish: how to plan, record, design, and launch high-impact learning content.",
+      "meta": [
+        "14 Slides",
+        "Video & Audio Workflow",
+        "Beginner to Pro"
+      ],
+      "script": "Hello everyone, and welcome! Today we are going to explore how to create an engaging educational video or podcast from scratch. Whether you are a teacher, a content creator, a student, or a trainer, audio and video are two of the most powerful ways to share knowledge today. Over the next 14 slides, we will walk step by step through choosing the right format, writing a strong script, setting up your gear on any budget, recording with confidence, editing cleanly, and publishing your work so it truly reaches and helps your learners."
+    },
+    {
+      "number": 2,
+      "layout": "three_cards",
+      "kicker": "01 / the why",
+      "title": "Why Educational Video & Podcasting Matter",
+      "subtitle": "Modern learners consume knowledge on the move and expect clarity, warmth, and flexibility.",
+      "cards": [
+        {
+          "badge": "01",
+          "heading": "Flexible & On-Demand",
+          "body": "Learners can pause, replay difficult explanations, or listen while commuting, exercising, or studying."
+        },
+        {
+          "badge": "02",
+          "heading": "Higher Retention",
+          "body": "Combining spoken storytelling with clear visuals activates dual coding, helping audiences remember core concepts longer."
+        },
+        {
+          "badge": "03",
+          "heading": "Human Connection",
+          "body": "Hearing a real voice and seeing expressive delivery builds trust and keeps motivation high compared to static text."
+        }
+      ],
+      "script": "Let's start with why educational videos and podcasts matter so much right now. First, they offer unmatched flexibility: learners can pause, rewind a tricky concept, or listen to an episode while commuting. Second, multimedia boosts retention—when students hear a clear explanation paired with focused visuals, their brains encode the information much more effectively. Third, voice and presence create human connection. A real person guiding you through a topic builds trust and keeps attention far better than a dense wall of text."
+    },
+    {
+      "number": 3,
+      "layout": "comparison",
+      "kicker": "02 / choose your format",
+      "title": "Educational Video vs. Educational Podcast",
+      "subtitle": "Pick the medium that best serves your subject matter—or combine both as a video podcast.",
+      "left": {
+        "tag": "VIDEO",
+        "heading": "Best for Visual & Hands-On Topics",
+        "points": [
+          "Software tutorials, coding, math steps, or science demos",
+          "Relies on slides, diagrams, B-roll, and screen capture",
+          "Ideal length: 5 to 12 minutes per focused lesson",
+          "Top platforms: YouTube, LMS, TikTok/Reels micro-lessons"
+        ]
+      },
+      "right": {
+        "tag": "PODCAST",
+        "heading": "Best for Deep Ideas & Discussions",
+        "points": [
+          "History, languages, storytelling, interviews, and mindset",
+          "Screen-free listening during walks, transit, or chores",
+          "Ideal length: 15 to 30 minutes for deep exploration",
+          "Top platforms: Spotify, Apple Podcasts, RSS feeds"
+        ]
+      },
+      "footerNote": "Pro Tip: Record video + clean audio together so you can publish on YouTube AND distribute the audio via podcast RSS.",
+      "script": "Before you hit record, decide which format fits your topic best. Choose an educational video when learners need to see something—like software walkthroughs, equations, diagrams, or physical demonstrations. Keep focused educational videos concise, ideally between 5 and 12 minutes. Choose a podcast when your topic thrives on storytelling, interviews, language listening practice, or deep conceptual discussion—formats people enjoy screen-free for 15 to 30 minutes. And remember: if you record clean audio alongside your camera, you can easily publish a hybrid video podcast and reach both audiences."
+    },
+    {
+      "number": 4,
+      "layout": "steps_4",
+      "kicker": "03 / step 1: strategy",
+      "title": "Define Your Learning Objective & Audience",
+      "subtitle": "Every great episode answers one specific question for one specific learner.",
+      "items": [
+        {
+          "num": "01",
+          "heading": "Target Persona",
+          "body": "Identify who is watching or listening: complete beginners, intermediate students, or busy professionals?"
+        },
+        {
+          "num": "02",
+          "heading": "Single Takeaway",
+          "body": "State your goal in one sentence: 'By the end of this episode, the learner will be able to...'"
+        },
+        {
+          "num": "03",
+          "heading": "Scope & Pacing",
+          "body": "Avoid cramming an entire textbook into one episode. Break large subjects into a cohesive series."
+        },
+        {
+          "num": "04",
+          "heading": "Clear Format",
+          "body": "Decide early: solo explainer, co-hosted conversation, expert interview, or step-by-step tutorial."
+        }
+      ],
+      "script": "Step one is defining your learning objective and your audience. Too many educational creators try to cover everything in a single episode, which overwhelms the listener. Instead, picture one specific learner and ask: what is their current level? Then write one concrete takeaway sentence: 'By the end of this episode, the learner will be able to do X.' Keep your scope tight—turn huge topics into a multi-part series—and pick a consistent episode format, whether that is a solo explainer, a co-hosted discussion, or an expert interview."
+    },
+    {
+      "number": 5,
+      "layout": "timeline",
+      "kicker": "04 / step 2: scripting",
+      "title": "Structure & Script Your Episode",
+      "subtitle": "A predictable narrative arc keeps learners hooked from the first second to the final recap.",
+      "stages": [
+        {
+          "time": "0:00 – 0:30",
+          "heading": "The Hook",
+          "body": "Open with a relatable problem, surprising question, or clear promise—skip long, slow intros."
+        },
+        {
+          "time": "0:30 – 2:00",
+          "heading": "Context & Roadmap",
+          "body": "Explain why the topic matters and preview the 2–3 key points you will cover."
+        },
+        {
+          "time": "Main Body",
+          "heading": "Teach in Chunks",
+          "body": "Use the 'Concept → Real Example → Quick Check' loop for each section so ideas stick."
+        },
+        {
+          "time": "Final 60s",
+          "heading": "Recap & Action",
+          "body": "Summarize the main takeaway in 3 bullets and give one small exercise or next step."
+        }
+      ],
+      "script": "Step two is structuring and scripting your episode. Attention is won or lost in the first 30 seconds, so open directly with a compelling hook—a problem your learner recognizes or a question they want answered—instead of a long musical intro. Next, give a quick roadmap of what they will learn. In the main body, teach in bite-sized chunks using a simple loop: explain the concept, share a real-world example, and pause for a quick reflection. Finally, close with a crisp summary and one actionable next step so learners immediately apply what they heard."
+    },
+    {
+      "number": 6,
+      "layout": "three_cards",
+      "kicker": "05 / step 3: equipment",
+      "title": "Essential Gear on Any Budget",
+      "subtitle": "Audience members forgive average video—they never forgive bad audio. Upgrade sound first.",
+      "cards": [
+        {
+          "badge": "STARTER",
+          "heading": "Zero-Cost / Entry Setup",
+          "body": "Smartphone camera + wired earbuds or budget lavalier mic + window daylight. Total cost: $0–$30."
+        },
+        {
+          "badge": "CREATOR",
+          "heading": "Mid-Tier Sweet Spot",
+          "body": "USB dynamic microphone (e.g., Samson Q2U / Rode PodMic USB) + webcam or phone on a tripod + soft LED key light."
+        },
+        {
+          "badge": "STUDIO",
+          "heading": "Pro Studio Setup",
+          "body": "XLR dynamic mic + audio interface + mirrorless 4K camera + two-point softbox lighting + acoustic panels."
+        }
+      ],
+      "script": "Let's talk gear in step three—and here is the golden rule of educational media: viewers will tolerate average video, but they will click away immediately from harsh or echoey audio. So invest in sound first! At the starter level, your smartphone and a simple 20-dollar lapel mic near natural window light are plenty to begin. When you are ready to level up, a USB dynamic microphone, a sturdy tripod, and one soft LED light give a huge jump in quality. Only move to XLR interfaces and mirrorless cameras once your workflow is already a habit."
+    },
+    {
+      "number": 7,
+      "layout": "two_col_checklist",
+      "kicker": "06 / step 4: recording space",
+      "title": "Acoustic Setup & Camera Framing",
+      "subtitle": "Small adjustments to your room make a $50 setup sound and look like a professional studio.",
+      "leftTitle": "Crisp Studio Audio",
+      "leftItems": [
+        "Record in a room with carpets, curtains, or bookshelves to absorb echo",
+        "Keep the microphone 10–15 cm (one fist) from your mouth, slightly off-axis",
+        "Use a foam windscreen or pop filter to soften harsh 'P' and 'B' sounds",
+        "Silence notifications, fans, and AC units before pressing record"
+      ],
+      "rightTitle": "Clean Video Framing",
+      "rightItems": [
+        "Place your lens at eye level—never angle the camera up from below",
+        "Face a soft light source (window or softbox) at a 45-degree angle",
+        "Keep your background tidy with subtle depth and zero visual clutter",
+        "Leave small headroom above your head and frame from chest up"
+      ],
+      "script": "In step four, you don't need an expensive studio—you just need smart room setup. For audio, avoid empty rooms with bare walls that create echo; rooms with curtains, rugs, or even a closet full of clothes absorb reflections naturally. Position your mic about a fist's distance from your mouth, slightly to the side to prevent popping noises. For video, place the camera right at eye level, sit facing a soft light source like a diffused window at a 45-degree angle, and keep your background clean and uncluttered so all focus stays on the lesson."
+    },
+    {
+      "number": 8,
+      "layout": "highlight_grid",
+      "kicker": "07 / step 5: delivery",
+      "title": "Voice, Pacing & On-Camera Presence",
+      "subtitle": "Teach as if you are speaking to one curious friend—not lecturing an empty auditorium.",
+      "items": [
+        {
+          "heading": "Speak With Warmth",
+          "body": "Smile slightly as you start talking; listeners can literally hear warmth and energy in your vocal tone."
+        },
+        {
+          "heading": "Use Strategic Pauses",
+          "body": "Pause for 1–2 seconds after an important definition so learners have mental space to absorb it."
+        },
+        {
+          "heading": "Bullet Script, Not Word-for-Word",
+          "body": "Unless quoting data, use clear bullet prompts so your delivery sounds conversational rather than robotic."
+        },
+        {
+          "heading": "Look at the Lens",
+          "body": "For video, maintain natural eye contact with the camera lens—that creates direct connection with each viewer."
+        }
+      ],
+      "script": "Step five is all about delivery. Even the best script falls flat if it sounds stiff or rushed. Imagine you are explaining the idea across a coffee table to one curious friend. Smile lightly when you open—it naturally lifts your vocal tone. Slow down slightly on key definitions and leave a one-second pause after major points so learners can process them. Instead of reading every word off a screen, try speaking from structured bullet points when possible, and for video, look right into the camera lens as if making eye contact with your learner."
+    },
+    {
+      "number": 9,
+      "layout": "three_cards",
+      "kicker": "08 / step 6: visual clarity",
+      "title": "Designing Visuals for Educational Video",
+      "subtitle": "Visuals should reduce cognitive load—never compete with your spoken explanation.",
+      "cards": [
+        {
+          "badge": "RULE 1",
+          "heading": "One Idea Per Slide",
+          "body": "Replace dense paragraphs with bold keywords, clean icons, and generous whitespace."
+        },
+        {
+          "badge": "RULE 2",
+          "heading": "Visual Variety Every 20–30s",
+          "body": "Alternate between talking head, clean slides, screen annotations, and short B-roll clips to refresh attention."
+        },
+        {
+          "badge": "RULE 3",
+          "heading": "Cohesive Brand Palette",
+          "body": "Stick to 2–3 signature colors and consistent geometric typography so your lessons feel instantly recognizable."
+        }
+      ],
+      "script": "If you are creating an educational video, step six focuses on visual design. The golden rule of instructional visuals is reducing cognitive load: never put a paragraph on screen while you are talking, because viewers cannot read and listen carefully at the same time. Instead, show one clear idea per slide with bold keywords and high contrast. Refresh visual interest every 20 to 30 seconds by switching between your camera view, clean diagrams, or annotated screen recordings. And stick to a cohesive brand palette and typography—just like this presentation—so every episode looks polished and memorable."
+    },
+    {
+      "number": 10,
+      "layout": "steps_4",
+      "kicker": "09 / step 7: post-production",
+      "title": "Editing & Audio Mastering Workflow",
+      "subtitle": "Clean editing tightens your pacing and removes distractions without losing authenticity.",
+      "items": [
+        {
+          "num": "01",
+          "heading": "Trim Dead Air & Flubs",
+          "body": "Cut long pauses, repeated takes, and distracting 'ums' to respect your learner's time."
+        },
+        {
+          "num": "02",
+          "heading": "Clean & Level Audio",
+          "body": "Apply gentle noise reduction, compression, and normalize loudness (-16 LUFS podcast / -14 LUFS video)."
+        },
+        {
+          "num": "03",
+          "heading": "Subtle Music & SFX",
+          "body": "Add light intro/outro music and gentle section transitions—keep background music low (-25 dB under speech)."
+        },
+        {
+          "num": "04",
+          "heading": "Free & Pro Tools",
+          "body": "Audio: Audacity, Descript, Adobe Podcast. Video: CapCut, DaVinci Resolve, Premiere Pro."
+        }
+      ],
+      "script": "Step seven is post-production. Good editing respects your learner's time. First, make a rough cut to remove mistakes, long silences, and repetitive filler words. Next, polish your audio: use gentle noise reduction and loudness normalization—around minus 16 LUFS for podcasts and minus 14 LUFS for YouTube—so learners don't have to keep adjusting their volume. Add a short, consistent intro music bed, keeping it very quiet underneath your voice. You don't need expensive software either: tools like Audacity, Descript, CapCut, and DaVinci Resolve make clean editing accessible to everyone."
+    },
+    {
+      "number": 11,
+      "layout": "two_col_checklist",
+      "kicker": "10 / step 8: accessibility",
+      "title": "Making Your Content Accessible to All",
+      "subtitle": "Inclusive design helps deaf or hard-of-hearing learners, non-native speakers, and mobile users alike.",
+      "leftTitle": "Essential Accessibility",
+      "leftItems": [
+        "Accurate closed captions (SRT) rather than unedited auto-captions",
+        "Full searchable text transcripts for every podcast and video lesson",
+        "High color contrast between slide text and background elements",
+        "Describe key on-screen visuals aloud for audio-only listeners"
+      ],
+      "rightTitle": "Learner Navigation",
+      "rightItems": [
+        "Add clickable timestamp chapters for easy review before exams",
+        "Include downloadable summary notes or resource links in descriptions",
+        "Speak clearly at a steady pace for global & ESL audiences",
+        "Avoid rapid flashing graphics or tiny unreadable UI screenshots"
+      ],
+      "script": "Step eight is one that too many creators overlook: accessibility and inclusivity. Always provide accurate captions for video and a full text transcript for podcasts. Not only is this essential for deaf and hard-of-hearing learners, it also dramatically helps non-native English speakers and anyone watching in a quiet library. Use high-contrast colors on your slides, describe key visual charts out loud if you also release an audio feed, and add clickable timestamp chapters so learners can jump straight back to the section they need to review."
+    },
+    {
+      "number": 12,
+      "layout": "comparison",
+      "kicker": "11 / step 9: launch",
+      "title": "Packaging, Publishing & Distribution",
+      "subtitle": "Great educational content deserves clear packaging so the right learners actually find it.",
+      "left": {
+        "tag": "PACKAGING",
+        "heading": "Make Learners Click With Clarity",
+        "points": [
+          "Title formula: Clear Benefit + Specific Topic (no vague clickbait)",
+          "Custom thumbnail or square podcast cover art readable at small size",
+          "Concise show notes with key takeaways, links, and timestamps",
+          "Consistent episode numbering and recognizable series branding"
+        ]
+      },
+      "right": {
+        "tag": "DISTRIBUTION",
+        "heading": "Where & How to Publish",
+        "points": [
+          "Podcasts: Host on Spotify for Creators, Buzzsprout, or RSS to Apple/Spotify",
+          "Videos: YouTube, Vimeo, or embedded inside your course LMS",
+          "Repurpose 30–60s vertical clips for Reels, Shorts, and LinkedIn",
+          "Consistency beats frequency: pick bi-weekly or weekly and stick to it"
+        ]
+      },
+      "footerNote": "Rule of thumb: Spend 80% of effort on great content and 20% on clear titles, cover art, and show notes.",
+      "script": "Now we reach step nine: publishing and packaging. Even the best lesson won't help anyone if learners scroll past it. Write clear, benefit-driven titles that tell people exactly what they will learn. Design clean cover art or thumbnails with large readable text and bold visual identity. For podcasts, upload to a host that distributes your RSS feed automatically to Spotify and Apple Podcasts; for videos, publish to YouTube or your course platform alongside helpful show notes. You can also cut short 45-second highlight clips for social media to bring new learners into the full episode."
+    },
+    {
+      "number": 13,
+      "layout": "highlight_grid",
+      "kicker": "12 / step 10: growth",
+      "title": "Measuring Impact & Improving Over Time",
+      "subtitle": "Look beyond raw views—focus on whether learners actually understood and finished the lesson.",
+      "items": [
+        {
+          "heading": "Retention & Completion",
+          "body": "Check where viewers drop off in analytics; tighten slow intros or confusing sections in future episodes."
+        },
+        {
+          "heading": "Active Learner Feedback",
+          "body": "Use comments, quick polls, or 3-question mini quizzes to spot what still feels unclear."
+        },
+        {
+          "heading": "Search & Save Signals",
+          "body": "Saves, shares, and bookmarks show that your educational resource has lasting reference value."
+        },
+        {
+          "heading": "Iterate Episode by Episode",
+          "body": "Improve just one thing per episode—audio clarity today, pacing next week, visuals the week after."
+        }
+      ],
+      "script": "Step ten is about measuring real educational impact. Don't obsess only over total views or downloads—look closely at audience retention and completion rates. If half your listeners drop off at minute two, that's a helpful clue to tighten your intro or simplify your explanation. Read learner comments, ask quick poll questions, and track saves or shares, which show your content has real study value. Most importantly, give yourself permission to iterate: improve just one aspect with every new episode you release."
+    },
+    {
+      "number": 14,
+      "layout": "closing",
+      "kicker": "13 / ready to launch",
+      "title": "ready to\nhit record?",
+      "subtitle": "Your voice and perspective can make complex topics simple for thousands of learners.",
+      "checklist": [
+        "1. Pick 1 clear topic & target learner",
+        "2. Draft a 4-part hook-to-recap outline",
+        "3. Prioritize clean audio in a quiet room",
+        "4. Design uncluttered, accessible visuals",
+        "5. Publish consistently & learn from feedback"
+      ],
+      "cta": "Thank you for listening & watching — Questions & Discussion!",
+      "script": "To wrap up, here is your 5-point launch checklist before you hit record: pick one focused topic and audience, outline a strong hook-to-recap flow, prioritize clean audio in a soft quiet room, keep your visuals uncluttered and accessible, and publish consistently while learning from your audience. Your first episode doesn't need to be perfect—it just needs to be helpful and published. Thank you so much for your attention, and I'd love to hear your questions or ideas for your first educational video or podcast!"
+    }
+  ]
+}
