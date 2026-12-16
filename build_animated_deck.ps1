@@ -21,9 +21,18 @@ function Emu([double]$inches) {
 }
 
 # ==============================================================================
-# PART 1: BUILD SCRIPT-FREE, RICHLY ANIMATED HTML PRESENTATION (1 PARAGRAPH / PAGE)
+# PART 1: BUILD SCRIPT-FREE, RICHLY ANIMATED HTML PRESENTATION (SELF-CONTAINED)
 # ==============================================================================
 $pagesJson = $pages | ConvertTo-Json -Depth 10 -Compress
+
+function ToDataUri($imgPath) {
+    $bytes = [System.IO.File]::ReadAllBytes($imgPath)
+    return "data:image/png;base64," + [Convert]::ToBase64String($bytes)
+}
+$uriBgCover   = ToDataUri (Join-Path $root "assets\bg_cover.png")
+$uriBgContent = ToDataUri (Join-Path $root "assets\bg_content.png")
+$uriBrandMark = ToDataUri (Join-Path $root "assets\brand_mark.png")
+$uriHeroMic   = ToDataUri (Join-Path $root "assets\hero_mic.png")
 
 $htmlTemplate = @'
 <!DOCTYPE html>
@@ -585,10 +594,12 @@ document.getElementById('printDeck').innerHTML = PAGES.map(buildPageHtml).join('
 </body>
 </html>
 '@
-$html = $htmlTemplate.Replace('__PAGES_JSON__', $pagesJson)
+$html = $htmlTemplate.Replace('__PAGES_JSON__', $pagesJson).Replace("assets/bg_cover.png", $uriBgCover).Replace("assets/bg_content.png", $uriBgContent).Replace("assets/brand_mark.png", $uriBrandMark).Replace("assets/hero_mic.png", $uriHeroMic)
 $htmlOut = Join-Path $root "presentation.html"
+$indexOut = Join-Path $root "index.html"
 Write-Utf8 $htmlOut $html
-Write-Output "Updated script-free animated HTML: $htmlOut ($pageCount pages)"
+Write-Utf8 $indexOut $html
+Write-Output "Updated self-contained HTML: $indexOut and $htmlOut ($pageCount pages)"
 
 # ==============================================================================
 # PART 2: REBUILD PPTX WITH 1 PARAGRAPH PER SLIDE + POWERPOINT SLIDE TRANSITIONS
